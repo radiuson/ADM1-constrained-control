@@ -9,7 +9,7 @@ The benchmark compares reinforcement learning with conventional control on a
 plant-anchored 38-state ADM1 digester, on the axis operators trade along:
 methane flow against the share of time total VFA sits above a soft limit.
 
-- **Conventional reference.** 2490 tuned evaluations of four controller
+- **Conventional reference.** 2486 tuned configurations of four controller
   families (constant feed, rule-based, single-loop PI and dual-loop PI) are
   reduced to a Pareto upper envelope. Every learned run is scored as its
   methane flow minus the envelope interpolated at the run's own violation
@@ -37,7 +37,7 @@ python3 scripts/plot_figures.py           # fig_frontier, fig_tracking -> figure
 intact:
 
 ```
-envelope 2490 evaluations -> 43 points, 0.00-41.9%, best at zero violation 1553
+envelope 2486 evaluations -> 43 points, 0.00-41.9%, best at zero violation 1553
 best constrained median PCPO -43 m3/d; closest to specification TRPOPID at 1.22 pp
 ```
 

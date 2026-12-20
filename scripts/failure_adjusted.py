@@ -8,7 +8,7 @@ termination counts as a violation and contributes zero methane, giving the
 fixed-horizon rate r_C and a mean methane flow over all 420 scheduled steps.
 
 On the conventional side the adjustment needs the completed-step count, which
-only the dual-loop records store; the other 330 evaluations keep their
+only the dual-loop records store; the other 326 evaluations keep their
 completed-step values.  The stored methane mean is taken over completed
 steps, so the zero-filled mean is that value times n / 420.
 

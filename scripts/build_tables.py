@@ -275,8 +275,6 @@ def main():
                        rng)[0] > 0)
     zero = max(c for v, c, _ in E if v == 0)
 
-    # len(B) counts evaluations; four constant-feed configurations were
-    # evaluated twice, so the distinct-configuration count is four lower.
     print(f'envelope {len(B)} evaluations -> {len(E)} points, '
           f'{xs[0]:.2f}-{xs[-1]:.1f}%, best at zero violation {zero:.0f}')
     print(f'wrote table_results.tex and table_cmdp.tex to {out}')
