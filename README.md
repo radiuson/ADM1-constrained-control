@@ -2,8 +2,8 @@
 
 Code and per-run evaluation records for
 
-> *Reinforcement Learning for Anaerobic Digestion Control under Violation
-> Budgets: A Comparison with Extensively Tuned PI and Rule-Based Controllers*
+> *A Constraint-Aware Evaluation Method for Reinforcement Learning Control
+> of Anaerobic Digestion*
 
 The benchmark compares reinforcement learning with conventional control on a
 plant-anchored 38-state ADM1 digester, on the axis operators trade along:
