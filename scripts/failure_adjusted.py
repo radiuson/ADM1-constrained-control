@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Failure-adjusted scoring: the sensitivity analysis of Appendix D.
+"""Failure-adjusted scoring: the sensitivity analysis of Appendix C.
 
 The reported violation rate v is taken over the steps a run completed, so a
 run that terminates early is scored on fewer steps than one that does not.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Does the observation normalisation ever clip, and does pH saturate?
 
-Section 3.3 declares fixed min-max bounds so the same transformation applies
+Section 3.3 and Supplementary Section S1 declare fixed min-max bounds so the same transformation applies
 to plant measurements without refitting.  A value outside its bounds is
 clipped rather than extrapolated, so the map is not injective there and a
 policy cannot tell how far past a bound the plant has gone.  The pH channel
@@ -35,7 +35,7 @@ STEPS = 60
 SEED = 7
 
 # The six channels a SCADA-mode observation carries, in index order, with the
-# declared bounds Section 3.3 lists.  These are read back from the env rather
+# declared bounds Table A.1 lists.  These are read back from the env rather
 # than restated, so a change there shows up here.
 NAMES = ['total VFA', 'alkalinity', 'pH', 'methane flow',
          'feed rate', 'multiplier']

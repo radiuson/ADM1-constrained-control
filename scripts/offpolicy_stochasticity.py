@@ -4,7 +4,7 @@
 All four off-policy constrained families keep a replay buffer, so buffer use
 cannot be what separates the two that follow the specified rate from the two
 that hold almost the same rate whatever is asked of them.  What distinguishes
-them is whether the policy is stochastic.  Section 7.2 reports that contrast
+them is whether the policy is stochastic.  Section 8.2 and Supplementary Section S2 report that contrast
 twice: as the span of realised rates across the four cost limits, which is a
 tracking statement, and as a production difference from the envelope, which
 is not resolved.

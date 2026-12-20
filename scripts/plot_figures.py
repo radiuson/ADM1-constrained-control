@@ -328,7 +328,7 @@ def _draw_frontier(ax, B, E, R, legend):
     # ARS is a single unresolved reference family, and drawing it in a third
     # saturated colour drew the eye to its few low-production runs as though
     # they were a finding.  The panel carries the two classes the comparison
-    # is between; ARS is reported in Table 2 and discussed in Section 9.
+    # is between; ARS is reported in Table 2 and discussed in Section 6.4.
     classes = ((ON_POLICY, C_ON, 'o', 'On-policy'),
                (OFF_POLICY, C_OFF, '^', 'Off-policy'))
 
@@ -548,7 +548,7 @@ def fig_tracking(out):
     # and the highest of them sets the panels' common extent.
     # The figure compares the realised rate with the budget, so it uses the
     # fixed-horizon rate r_C, which counts every step after an early
-    # termination as a violation, as Table 5 does.
+    # termination as a violation, as Table 4 does.
     med = {}
     for fam, rs in R.items():
         by = collections.defaultdict(list)

@@ -212,7 +212,7 @@ def rl_rows():
 
 # ---------------------------------------------------------------- downsample
 def downsample(B, rl, out, draws=200, size=330, seed=20261110):
-    """Reference-set size against composition, as in Section 6.2."""
+    """Reference-set size against composition, as in Section 6.3."""
     rng = random.Random(seed)
     runs = defaultdict(list)
     for r in rl:

@@ -61,7 +61,7 @@ def grid():
 
 
 def class_gap(which, rng):
-    """Class difference and interval under the scheme Section 6 describes."""
+    """Class difference and interval under the scheme Section 6.4 describes."""
     G, _, _ = SS.load(which)
     on = [a for a in SS.REWARD_ON if G.get(a)]
     off = [a for a in SS.REWARD_OFF if G.get(a)]

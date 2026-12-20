@@ -119,7 +119,8 @@ initial_states:
 
 # ========== Scenario Groups (for batch evaluation) ==========
 scenario_groups:
-  paper:  # Six scenarios used in the paper (Table II)
+  paper:  # Legacy group; the seven evaluation scenarios of the paper are
+          # STD_SCENARIOS in env/adm1_gym_env_std.py without acidified_recovery
     - nominal
     - high_load
     - low_load

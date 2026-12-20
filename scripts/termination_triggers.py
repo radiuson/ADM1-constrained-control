@@ -4,7 +4,7 @@
 Three predicates end an episode: total VFA above the hard band, pH outside
 [5.8, 8.8], or free ammonia above 0.01 kmol/m3.  Section 5.3 scores a
 terminated run on the fixed horizon by counting every step after the breach
-as an excursion, which reads as the cost indicator of Eq. (7) only where VFA
+as an excursion, which reads as the cost indicator of Eq. (3) only where VFA
 is what ended it.  The evaluation records store VFA but not pH or ammonia, so
 the trigger is recovered by replaying the scenario from the saved policy.
 

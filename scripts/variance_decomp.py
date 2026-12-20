@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Variance decomposition of the envelope difference over family and weight.
 
-Section 6 refers both design choices to one response and reports the share of
+Section 6.4 refers both design choices to one response and reports the share of
 the variance each accounts for.  Those shares depend on choices the text has
 to state: the order the factors enter a sequential decomposition, the sum-of-
 squares definition, and what becomes of the runs that fall outside the

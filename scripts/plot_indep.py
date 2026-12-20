@@ -49,8 +49,9 @@ def main(d, out):
     sel = list(csv.DictReader(open(os.path.join(d, 'test_runs_conventional_selected.csv'))))
     R = list(csv.DictReader(open(os.path.join(d, 'test_runs_learned.csv'))))
 
-    fig, (a, b) = plt.subplots(1, 2, figsize=(7.1, 2.9),
-                               gridspec_kw=dict(width_ratios=[1.15, 1], wspace=0.28))
+    # One column, panels stacked: (a) above (b).
+    fig, (a, b) = plt.subplots(2, 1, figsize=(figstyle.COLUMN, 5.6),
+                               gridspec_kw=dict(height_ratios=[1.05, 1], hspace=0.42))
 
     # ---------------------------------------------------------------- (a)
     m = conv[:, 0] <= XMAX
@@ -61,13 +62,11 @@ def main(d, out):
     sc = np.array([float(r['test_methane_mean']) for r in sel])
     k = sv <= XMAX
     a.plot(sv[k], sc[k], 'D', ms=5, mfc='white', mec='black', mew=0.9, zorder=6)
+    # Each diamond is labelled with its validation budget, centred above it.
     for r, v, c in zip(sel, sv, sc):
         if v <= XMAX:
-            # The 3 % and 5 % selections sit close together, so the 3 % label
-            # goes below its marker.
-            below = r['budget_pct'] == '3'
-            a.annotate(f"budget {r['budget_pct']} %", (v, c), xytext=(-2, -9 if below else 7),
-                       textcoords='offset points', fontsize=figstyle.TEXT, ha='right',
+            a.annotate(f"{r['budget_pct']} %", (v, c), xytext=(0, 7),
+                       textcoords='offset points', fontsize=figstyle.TEXT, ha='center',
                        bbox=dict(boxstyle='square,pad=0.1', fc='white', ec='none', alpha=0.8),
                        zorder=7)
     for cl, col, mk in (('on-policy', C_ON, 'o'), ('off-policy', C_OFF, '^')):
@@ -87,7 +86,7 @@ def main(d, out):
     a.set_xticks([0, 0.5, 1, 2, 5, 10, 20, 40])
     a.set_xticklabels(['0', '0.5', '1', '2', '5', '10', '20', '40'])
     a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    a.set_ylim(400, 2150)
+    a.set_ylim(400, 2200)
     a.set_xlabel('Test-scenario violation rate (%)')
     a.set_ylabel(figstyle.FLOW)
     a.grid(axis='y', color=C_GRID, lw=0.4, alpha=0.5)
@@ -132,11 +131,11 @@ def main(d, out):
                label='Median, zero-violation runs'),
         Line2D([], [], ls='', marker='s', ms=6, mfc='none', mec='black', mew=1.2,
                label='Median, all runs at $d=0.6$'),
-    ], loc='upper center', bbox_to_anchor=(0.45, -0.2), ncol=2, frameon=False,
-       handletextpad=0.4, columnspacing=1.0)
+    ], loc='upper center', bbox_to_anchor=(0.45, -0.22), ncol=1, frameon=False,
+       handletextpad=0.4)
     figstyle.panel(b, 'b')
 
-    figstyle.save(fig, out, figstyle.FULL)
+    figstyle.save(fig, out, figstyle.COLUMN)
     out_of_range = [(r['algorithm'], float(r['test_rate_completed'])) for r in R
                     if r['G2'] == '1' and float(r['test_rate_completed']) > XMAX]
     print('learned runs beyond x range:', out_of_range)

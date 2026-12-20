@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How close does any evaluation episode come to the VFA observation bound?
 
-Section 3.3 clips an observation outside its declared bounds, so a run that
+Supplementary Section S1 clips an observation outside its declared bounds, so a run that
 drove total VFA past 2.5 kg COD/m3 would be invisible to the policy at that
 step.  ``scripts/observation_bounds.py`` answers the same question from a
 corner sweep of the action space; this one answers it from the evaluation
@@ -21,7 +21,7 @@ import math
 import os
 
 MG_TO_KGCOD = 1.067 / 1000.0          # 1 mg HAc-eq = 1.067 mg COD
-VFA_OBS_BOUND = 2.5                   # kg COD/m3, Section 3.3
+VFA_OBS_BOUND = 2.5                   # kg COD/m3, Supplementary Section S1
 
 
 def main() -> None:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Discretisation sensitivity across controllers, not one policy.
 
-Table 1 refines the operator-splitting interval on a single trained policy and
+Supplementary Table S1 refines the operator-splitting interval on a single trained policy and
 reports the change in mean methane.  Two things are missing from that check.
 It covers one controller, so it cannot show that the ordering between families
 is stable; and it reports an absolute flow, whereas every comparison in this

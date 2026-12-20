@@ -2,10 +2,10 @@
 """The zero-violation comparison: constrained families against the best tuning.
 
 The envelope stops at a bound where no excursion is permitted, and the
-comparison the manuscript opens with is between that bound and the
-constrained families that reach the same rate.  This reports the quantities
-Section 5.1 and the abstract state, so they rest on a script rather than on
-an ad-hoc calculation.
+comparison of Section 6.1 is between that bound and the constrained families
+that reach the same rate.  This reports the quantities Section 6.1 and
+Supplementary Section S3 state, so they rest on a script rather than on an
+ad-hoc calculation.
 
 The estimand is the difference between the pooled-run class median and the
 highest conventional methane flow at zero violation.  Pooling weights each
