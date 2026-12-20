@@ -67,6 +67,7 @@ Run the scripts from the repository root. Figures are written to `figures/`.
 | Plant VFA thresholds and correlations | `scripts/plant_thresholds.py`, `scripts/plant_block_bootstrap.py` |
 | Simulated against recorded VFA and alkalinity | `scripts/vfa_scale_comparison.py`, `scripts/alkalinity_comparison.py` |
 | Discretisation check | `scripts/discretisation_check.py` |
+| Failure-adjusted scoring (Appendix D) | `scripts/failure_adjusted.py` |
 
 Auxiliary reward ablation:
 
