@@ -4,7 +4,7 @@
 The conventional set is swept twice.  The static-multiplier families hold the
 feed strength at a value chosen for the episode; the dual-loop family sets
 both inputs at every control step, as a learned policy does.  Adding it takes
-the conventional cloud from 326 evaluations to 2486 and the envelope from 79
+the conventional cloud from 324 evaluations to 2484 and the envelope from 79
 points to 558, and it lifts the envelope most where the margin is expensive.
 
 Scoring the same learned runs against the two envelopes therefore moves them
