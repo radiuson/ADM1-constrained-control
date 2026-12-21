@@ -3,8 +3,8 @@
 (a) Test scenarios: every conventional configuration, the envelope built on
     the test set, the five tunings selected on the validation set, and the
     constrained runs at the tightest cost limit.
-(b) Per-run difference from the envelope, original scenarios against test
-    scenarios, for the on-policy runs of both pre-specified groups.
+(b) Per-run difference from the envelope, benchmark scenarios against test
+    scenarios, for the on-policy runs of both groups.
 
 usage: python3 scripts/plot_indep.py [eval_dir] [outdir]
 """
@@ -112,7 +112,7 @@ def main(d, out):
         x = [float(r['D_reported']) for r in H]
         y = [float(r['D_test_oracle']) for r in H]
         b.scatter(x, y, s=13, facecolor=fill, edgecolor=C_ON, lw=0.6, alpha=0.9, zorder=4)
-    groups = (('Zero excursions, original', zero),
+    groups = (('Zero violations in the benchmark', zero),
               ('All runs at $d=0.6$', [r for r in on if r['G2'] == '1']))
     for (lab, H), mk in zip(groups, ('o', 's')):
         x = np.median([float(r['D_reported']) for r in H])
@@ -120,11 +120,11 @@ def main(d, out):
         b.plot([x], [y], mk, ms=8, mfc='none', mec='black', mew=1.3, zorder=6)
     b.set_xlim(*lim)
     b.set_ylim(-420, 120)
-    b.set_xlabel(f'D in the original benchmark ({figstyle.M3D})')
+    b.set_xlabel(f'D in the benchmark ({figstyle.M3D})')
     b.set_ylabel(f'D on the test set ({figstyle.M3D})')
     b.legend(handles=[
         Line2D([], [], ls='', marker='o', ms=4, color=C_ON,
-               label='Zero violations, original evaluation'),
+               label='Zero violations in the benchmark'),
         Line2D([], [], ls='', marker='o', ms=4, mfc='white', mec=C_ON,
                label='Other runs at $d=0.6$'),
         Line2D([], [], ls='', marker='o', ms=6, mfc='none', mec='black', mew=1.2,
