@@ -57,7 +57,8 @@ Run the scripts from the repository root. Figures are written to `figures/`.
 | Full and static-multiplier reference, random subsets | `scripts/composition_check.py` |
 | Conventional sweep (factorial grids) | `scripts/sweep_conventional_full.py` |
 | Neighbour search of the conventional reference | `scripts/neighbour_search/` |
-| Methane-only reward, hyperparameter search, seed confirmation | `scripts/score_revision_runs.py` |
+| Methane-only reward, hyperparameter search | `scripts/score_revision_runs.py` |
+| Seed confirmation of the selected search settings | `scripts/score_confirmation.py` |
 | Methane flow at 273.15 K and 1.01325 bar | `scripts/gas_basis_replay.py`, `scripts/gas_basis_analysis.py` |
 | Class comparison and its stratified intervals | `scripts/stratified_stats.py` |
 | Variance decomposition (Type I and Type III) | `scripts/variance_decomp.py` |
@@ -138,8 +139,8 @@ The default is `data/muscatine/` inside the repository.
 | `paper_data/evres_hp/` | 108 | hyperparameter sweep |
 | `paper_data/evres_grad/` | 18 | matched gradient-update runs |
 | `paper_data/evcmdp/` | 563 | constrained runs |
-| `paper_data/evrev/` | 368 | methane-only reward (240) and hyperparameter search (128) runs |
-| `results_gas_basis/` | 205 controllers | daily gas records for the 189 envelope configurations and 16 PPO/TRPO runs |
+| `paper_data/evrev/` | 448 | methane-only reward (240), hyperparameter search (128) and seed confirmation (80) runs |
+| `results_gas_basis/` | 285 controllers | daily gas records for the 189 envelope configurations, 16 PPO/TRPO main runs and the 80 confirmation runs |
 | `results_lowviol/` | 168 | penalty weights 10 and 20 |
 | `results_b600k/` | 24 | 600k-step training |
 | `experiment_A/` | 2 files | auxiliary reward ablation and its paired control |
