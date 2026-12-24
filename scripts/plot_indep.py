@@ -28,7 +28,7 @@ C_ENV, C_GRID, C_CONV = '#333333', '#BBBBBB', '#8E8E8E'
 # validation set, so their test-set rates, the panel's main finding, are all
 # drawn.  A symmetric-log axis keeps the low-violation region, where the
 # learned runs and the envelope's steep rise sit, readable on the same panel.
-XMAX = 45.0
+XMAX = 55.0
 LINTHRESH = 1.0
 
 
@@ -86,13 +86,14 @@ def main(d, out):
     a.set_xticks([0, 0.5, 1, 2, 5, 10, 20, 40])
     a.set_xticklabels(['0', '0.5', '1', '2', '5', '10', '20', '40'])
     a.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
-    a.set_ylim(400, 2200)
+    a.set_ylim(400, 2320)
+    a.set_yticks(range(400, 2201, 200))
     a.set_xlabel('Test-scenario violation rate (%)')
     a.set_ylabel(figstyle.FLOW)
     a.grid(axis='y', color=C_GRID, lw=0.4, alpha=0.5)
     a.legend(handles=[
         Line2D([], [], ls='', marker='o', ms=3, color=C_CONV, label='Conventional configurations'),
-        Line2D([], [], color=C_ENV, lw=1.2, label='Envelope on test scenarios'),
+        Line2D([], [], color=C_ENV, lw=1.2, label='Oracle envelope (test scenarios)'),
         Line2D([], [], ls='', marker='D', ms=4.5, mfc='white', mec='black',
                label='Validation-selected configurations'),
         Line2D([], [], ls='', marker='o', ms=4, color=C_ON, label='On-policy, $d=0.6$'),

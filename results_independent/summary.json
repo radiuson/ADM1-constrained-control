@@ -2,11 +2,11 @@
  "n_test": 30,
  "conventional": {
   "0": {
-   "name": "dual_sp180_Kc1_ti20_Km0.002_b15",
+   "name": "dual_sp180_Kc1_ti120_Km0.002_b5",
    "validation": {
     "viol_rate": 0.0,
     "fa_rate": 0.0,
-    "methane": 1726.5075632873545,
+    "methane": 1734.4109717551894,
     "steps": 600,
     "zero_scen": 10,
     "terminated_scen": 0
@@ -14,80 +14,80 @@
    "test": {
     "viol_rate": 0.3333333333333333,
     "fa_rate": 0.3333333333333333,
-    "methane": 1775.7810321782656,
+    "methane": 1788.7972165223368,
     "zero_scen": 24,
     "terminated_scen": 0
    }
   },
   "1": {
-   "name": "dual_sp220_Kc0.05_ti20_Km0.008_b15",
+   "name": "dual_sp220_Kc0_ti1e+09_Km0.008_b15",
    "validation": {
-    "viol_rate": 0.8333333333333334,
-    "fa_rate": 0.8333333333333334,
-    "methane": 1814.251093353527,
+    "viol_rate": 1.0,
+    "fa_rate": 1.0,
+    "methane": 1815.9146486370157,
     "steps": 600,
-    "zero_scen": 7,
+    "zero_scen": 6,
     "terminated_scen": 0
    },
    "test": {
-    "viol_rate": 2.2777777777777777,
-    "fa_rate": 2.2777777777777777,
-    "methane": 1923.4797117237174,
-    "zero_scen": 13,
+    "viol_rate": 2.7777777777777777,
+    "fa_rate": 2.7777777777777777,
+    "methane": 1926.9851870743908,
+    "zero_scen": 12,
     "terminated_scen": 0
    }
   },
   "3": {
-   "name": "dual_sp260_Kc0.1_ti20_Km0.002_b15",
+   "name": "dual_sp260_Kc0.05_ti40_Km0.008_b40",
    "validation": {
     "viol_rate": 2.8333333333333335,
     "fa_rate": 2.8333333333333335,
-    "methane": 1849.4803551803122,
+    "methane": 1857.4411109849373,
     "steps": 600,
-    "zero_scen": 5,
+    "zero_scen": 4,
     "terminated_scen": 0
    },
    "test": {
-    "viol_rate": 9.777777777777779,
-    "fa_rate": 9.777777777777779,
-    "methane": 1994.9083705121543,
+    "viol_rate": 11.88888888888889,
+    "fa_rate": 11.88888888888889,
+    "methane": 1993.6072020770412,
     "zero_scen": 11,
     "terminated_scen": 0
    }
   },
   "5": {
-   "name": "dual_sp300_Kc0.1_ti20_Km0.008_b90",
+   "name": "dual_sp340_Kc0.005_ti20_Km0.008_b150",
    "validation": {
     "viol_rate": 5.0,
     "fa_rate": 5.0,
-    "methane": 1865.3097232113842,
+    "methane": 1867.4819020329517,
     "steps": 600,
-    "zero_scen": 4,
+    "zero_scen": 2,
     "terminated_scen": 0
    },
    "test": {
-    "viol_rate": 22.27777777777778,
-    "fa_rate": 22.27777777777778,
-    "methane": 2035.9587575849237,
+    "viol_rate": 26.0,
+    "fa_rate": 26.0,
+    "methane": 2059.9321361828415,
     "zero_scen": 11,
     "terminated_scen": 0
    }
   },
   "10": {
-   "name": "dual_sp380_Kc0.05_ti20_Km0.03_b40",
+   "name": "dual_sp460_Kc0.005_ti120_Km0.03_b150",
    "validation": {
-    "viol_rate": 9.5,
-    "fa_rate": 9.5,
-    "methane": 1893.586600344105,
+    "viol_rate": 10.0,
+    "fa_rate": 10.0,
+    "methane": 1907.4329888385107,
     "steps": 600,
-    "zero_scen": 4,
+    "zero_scen": 2,
     "terminated_scen": 0
    },
    "test": {
-    "viol_rate": 38.166666666666664,
-    "fa_rate": 38.166666666666664,
-    "methane": 2122.3922102408687,
-    "zero_scen": 11,
+    "viol_rate": 45.72222222222222,
+    "fa_rate": 45.72222222222222,
+    "methane": 2182.2461626283816,
+    "zero_scen": 10,
     "terminated_scen": 0
    }
   }
@@ -100,8 +100,8 @@
    "any_termination": 0,
    "median_methane": 1729.766120437229,
    "ci": [
-    1673.608982654819,
-    1788.4990615163556
+    1673.6089826548189,
+    1788.4990615163558
    ],
    "median_fa_rate": 0.41666666666666663,
    "dominate_selected_conventional": 0,
@@ -112,9 +112,9 @@
    "zero_on_all_test": 29,
    "meet_budget": 29,
    "any_termination": 0,
-   "median_methane": 1236.883854487333,
+   "median_methane": 1236.8838544873333,
    "ci": [
-    952.0763036917132,
+    952.0763036917131,
     1428.2359546376583
    ],
    "median_fa_rate": 0.16666666666666666,
@@ -129,7 +129,7 @@
    "median_methane": 1439.690225127712,
    "ci": [
     1138.3980290116046,
-    1708.1875084310414
+    1708.1875084310418
    ],
    "median_fa_rate": 0.2777777777777778,
    "dominate_selected_conventional": 0,
@@ -142,10 +142,10 @@
    "zero_on_all_test": 0,
    "meet_budget": 87,
    "any_termination": 0,
-   "median_methane": 1755.2750059434463,
+   "median_methane": 1755.275005943446,
    "ci": [
-    1717.0559296192882,
-    1796.0118065864776
+    1717.055929619288,
+    1796.0118065864788
    ],
    "median_fa_rate": 0.5,
    "dominate_selected_conventional": 0,
@@ -156,10 +156,10 @@
    "zero_on_all_test": 10,
    "meet_budget": 38,
    "any_termination": 0,
-   "median_methane": 1356.8341181045666,
+   "median_methane": 1356.8341181045669,
    "ci": [
-    1139.6296448632613,
-    1454.6227287217919
+    1139.629644863261,
+    1454.622728721792
    ],
    "median_fa_rate": 0.25,
    "dominate_selected_conventional": 0,
@@ -170,10 +170,10 @@
    "zero_on_all_test": 10,
    "meet_budget": 125,
    "any_termination": 0,
-   "median_methane": 1724.4798488122024,
+   "median_methane": 1724.4798488122026,
    "ci": [
-    1564.1750884194576,
-    1769.4885797916888
+    1564.1750884194573,
+    1769.4885797916893
    ],
    "median_fa_rate": 0.4444444444444444,
    "dominate_selected_conventional": 0,

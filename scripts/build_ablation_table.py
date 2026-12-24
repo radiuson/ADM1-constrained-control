@@ -10,7 +10,7 @@ instead.
 
 The class rows use the stratified scheme of ``stratified_stats`` --- families
 within a class, then weights within a family, then seeds within a weight ---
-which is the scheme Section~6 describes and the one the reported intervals
+which is the scheme Supplementary Section S4 describes and the one the reported intervals
 come from.  Resampling families alone, as the figure did, gives a different
 and narrower statistic that does not match the text.
 
@@ -61,7 +61,7 @@ def grid():
 
 
 def class_gap(which, rng):
-    """Class difference and interval under the scheme Section 6.4 describes."""
+    """Class difference and interval under the scheme Supplementary Section S4 describes."""
     G, _, _ = SS.load(which)
     on = [a for a in SS.REWARD_ON if G.get(a)]
     off = [a for a in SS.REWARD_OFF if G.get(a)]
@@ -106,12 +106,11 @@ def main():
          ' as the median difference from the conventional envelope'
          ' (m$^3$/d). Each swept cell is three seeds; the reported column is'
          ' the four weights and ten seeds of Table~\\ref{tab:main}. Bold'
-         ' marks a cell above the envelope: ten of the sixteen on-policy'
-         ' swept cells, against one of the twenty off-policy cells. ARS has'
+         ' marks a cell above the envelope. ARS has'
          ' neither a gradient step size nor a value network and so shares'
          ' none of the swept settings. The last two rows are the'
          ' difference of the two class medians; the reported column'
-         ' carries the interval of Section~\\ref{sec:results}, resampled by'
+         ' carries the interval of Supplementary Section S4, resampled by'
          ' families then weights then seeds. A swept cell is one weight, so'
          ' that scheme has no weight level there and no interval is given.}',
          r'  \label{tab:ablation}',

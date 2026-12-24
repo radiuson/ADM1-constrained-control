@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """How much the observation history adds, measured without training anything.
 
-Section 7 reports that memory widens the class gap rather than closing it,
+Supplementary Section S4 reports that memory widens the class gap rather than closing it,
 and leaves the reason open.  The premise behind expecting memory to help is
 that the task is partially observed: the policy sees six signals where the
 model carries 38 states.  That premise is testable directly.  If the history

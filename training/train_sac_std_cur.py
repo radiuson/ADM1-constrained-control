@@ -375,6 +375,14 @@ def train(
         hp['policy_kwargs'] = dict(hp.get('policy_kwargs') or {})
         hp['policy_kwargs']['net_arch'] = units
         _sweep['net_arch'] = units
+    if os.environ.get('ADM1_NSTEPS') and 'n_steps' in hp:
+        hp['n_steps'] = _sweep['n_steps'] = int(os.environ['ADM1_NSTEPS'])
+    if os.environ.get('ADM1_ENT') and 'ent_coef' in hp:
+        hp['ent_coef'] = _sweep['ent_coef'] = float(os.environ['ADM1_ENT'])
+    if os.environ.get('ADM1_GAMMA') and 'gamma' in hp:
+        hp['gamma'] = _sweep['gamma'] = float(os.environ['ADM1_GAMMA'])
+    if os.environ.get('ADM1_CLIP') and 'clip_range' in hp:
+        hp['clip_range'] = _sweep['clip_range'] = float(os.environ['ADM1_CLIP'])
     if os.environ.get('ADM1_BATCH') and 'batch_size' in hp:
         hp['batch_size'] = _sweep['batch_size'] = int(os.environ['ADM1_BATCH'])
     # The gradient-update budget, for the matched-compute comparison. The two

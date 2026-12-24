@@ -75,9 +75,9 @@ C_ENV, C_GRID = '#333333', '#BBBBBB'
 C_CONV = '#8E8E8E'
 
 # The conventional grid is four controller families, and they do not reach
-# the envelope equally: 522 of its 558 points come from the dual-loop family,
-# 33 from the single-loop PI tunings, three from constant feed and none from
-# the rule-based set.  One grey for all of them hides that, so each is drawn
+# the envelope equally: 37 of its 60 points come from the single-loop PI
+# tunings, 23 from the dual-loop family and none from constant feed or the
+# rule-based set.  One grey for all of them hides that, so each is drawn
 # with its own marker in the one tone.
 CONV_KINDS = (('dual', 'D', 'Dual-loop PI'),
               ('pi', 's', 'Single-loop PI'),
@@ -328,7 +328,7 @@ def _draw_frontier(ax, B, E, R, legend):
     # ARS is a single unresolved reference family, and drawing it in a third
     # saturated colour drew the eye to its few low-production runs as though
     # they were a finding.  The panel carries the two classes the comparison
-    # is between; ARS is reported in Table 2 and discussed in Section 6.4.
+    # is between; ARS is reported in Table 3 and discussed in Section 6.2.
     classes = ((ON_POLICY, C_ON, 'o', 'On-policy'),
                (OFF_POLICY, C_OFF, '^', 'Off-policy'))
 
@@ -347,7 +347,7 @@ def _draw_frontier(ax, B, E, R, legend):
     # section makes is about family medians rather than about single runs.
     # Each family is therefore also drawn once, at its median violation rate
     # and offset from the envelope there by its median difference -- the
-    # quantity Table 2 reports.  Drawn outlined so they read as summaries
+    # quantity Table 3 reports.  Drawn outlined so they read as summaries
     # over the cloud rather than as further runs.
     ex, ey = [e[0] for e in E], [e[1] for e in E]
     for keys, colour, marker, _ in classes:
@@ -356,7 +356,7 @@ def _draw_frontier(ax, B, E, R, legend):
             if not runs:
                 continue
             # Rate and offset from the same runs: those inside the
-            # envelope's support, the runs Table 2 scores.
+            # envelope's support, the runs Table 3 scores.
             scored = [r for r in runs if ex[0] <= r['viol'] <= ex[-1]]
             if not scored:
                 continue
@@ -496,7 +496,7 @@ def fig_frontier(out):
     _draw_frontier(ax, B, E, R, legend=True)
     ax.set_xlim(left=-1)
     ax.set_ylabel(figstyle.FLOW)
-    ax.set_xlabel('Steps above the soft limit (%)')
+    ax.set_xlabel('Violation rate (%)')
     figstyle.panel(ax, 'a')
 
     rows, best = _draw_zero(axz, E, Rc)
@@ -548,7 +548,7 @@ def fig_tracking(out):
     # and the highest of them sets the panels' common extent.
     # The figure compares the realised rate with the budget, so it uses the
     # fixed-horizon rate r_C, which counts every step after an early
-    # termination as a violation, as Table 4 does.
+    # termination as a violation, as Supplementary Table S6 does.
     med = {}
     for fam, rs in R.items():
         by = collections.defaultdict(list)
@@ -604,7 +604,7 @@ def fig_tracking(out):
         # A family that tracks near zero would otherwise be labelled on the
         # axis line itself, so the stack starts far enough up to clear it.
         ends.sort()
-        gap, placed = hi * 0.10, []
+        gap, placed = hi * 0.125, []
         floor = hi * 0.035
         for yv, xv, fam, colour in ends:
             pos = max(yv, floor) if not placed else max(yv, placed[-1] + gap)

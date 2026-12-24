@@ -26,3 +26,9 @@ logs*/
 
 # Plant record (download separately; see README)
 data/muscatine/
+
+# Neighbour-search working output (records are merged into paper_data/ and results_dualloop/)
+scripts/neighbour_search/out_*/
+scripts/neighbour_search/round_summary*.txt
+scripts/neighbour_search/envelope_full_ext.csv
+scripts/neighbour_search/envelope_static_ext.csv

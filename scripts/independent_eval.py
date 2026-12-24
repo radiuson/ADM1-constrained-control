@@ -136,7 +136,7 @@ def conventional_specs():
         if nm in seen:
             continue
         if r['family'] == 'dual-loop PI':
-            p = dict(re.findall(r'_(sp|Kc|ti|Km|b)([0-9.]+)', nm))
+            p = dict(re.findall(r'_(sp|Kc|ti|Km|b)([0-9.]+(?:e[+-]?[0-9]+)?)', nm))
             specs.append((nm, 'dual', {k: float(v) for k, v in p.items()}))
         elif r['family'] == 'constant feed':
             q = float(re.search(r'q([0-9.]+)', nm).group(1))
@@ -144,6 +144,12 @@ def conventional_specs():
         elif r['family'] == 'rule-based':
             lvl = float(re.search(r'rule_([0-9.]+)', nm).group(1))
             specs.append((nm, 'rule', {'lvl': lvl, 'mult': float(r['feed_multiplier'] or 1.3)}))
+        elif r['family'] == 'single-loop PI' and re.fullmatch(
+                r'pi_sp[0-9.]+_Kc[0-9.]+_ti[0-9.]+(?:e[+-]?[0-9]+)?_m[0-9.]+', nm):
+            # The full-factorial sweep names every gain in the configuration.
+            sp, kc, ti, m = (float(x) for x in re.fullmatch(
+                r'pi_sp([0-9.]+)_Kc([0-9.]+)_ti([0-9.]+(?:e[+-]?[0-9]+)?)_m([0-9.]+)', nm).groups())
+            specs.append((nm, 'pi', {'sp': sp, 'Kc': kc, 'ti': ti, 'mult': m}))
         elif r['family'] == 'single-loop PI' and r['gains_recovered'] == 'True':
             sp = float(re.search(r'sp([0-9.]+)', nm).group(1))
             nm2 = f'{nm}_Kc{float(r["Kc"]):g}_ti{float(r["tau_i"]):g}'
@@ -156,6 +162,11 @@ def conventional_specs():
         else:
             continue
         seen.add(nm)
+    # The coarse grid supplements an archive whose single-loop PI records do
+    # not all carry their gains; the full-factorial reference needs none.
+    if any(k == 'pi' and re.fullmatch(r'pi_sp[0-9.]+_Kc[0-9.]+_ti[0-9.]+(?:e[+-]?[0-9]+)?_m[0-9.]+', n)
+           for n, k, _ in specs):
+        return specs
     for sp in PI_SP:
         for kc, ti in PI_GAINS:
             for m in PI_MULT:
@@ -271,7 +282,7 @@ def screen_one(spec):
     duals = [n for _, _, n in E if n.startswith('dual_')]
     tried = []
     for nm in duals:
-        p = {k: float(v) for k, v in re.findall(r'_(sp|Kc|ti|Km|b)([0-9.]+)', nm)}
+        p = {k: float(v) for k, v in re.findall(r'_(sp|Kc|ti|Km|b)([0-9.]+(?:e[+-]?[0-9]+)?)', nm)}
         r = run_conventional(factory('dual', p), spec)
         tried.append(nm)
         if r['steps'] == STEPS:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Where does the zero-violation advantage come from, scenario by scenario?
 
-Section 6.1 reports that the constrained on-policy runs reaching zero
+Section 6.4 reports that the constrained on-policy runs reaching zero
 violations produce more methane than the best conventional tuning, and offers
 a mechanism: a fixed-gain loop holds one standing margin for the whole
 scenario set, so it gives up production in the scenarios where the limit is
@@ -202,7 +202,7 @@ def main() -> None:
 
 
 def report(rows: list) -> None:
-    """The attribution Section 6.1 reports."""
+    """The attribution Section 6.4 reports."""
     import statistics as st
 
     conv = [r for r in rows if r['kind'] == 'dual']

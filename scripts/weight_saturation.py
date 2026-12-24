@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Why raising the penalty weight stops controlling the violation rate.
 
-Section 8.1 of the paper makes two claims that the main design cannot show,
+Supplementary Section S5 makes two claims that the main design cannot show,
 because both need runs outside its four weights and 150k-step budget:
 
   * raising the weight past the swept range does not restore control -- at

@@ -441,3 +441,15 @@ for _w in (0.1, 0.5, 2.0, 5.0):
 # Denser weights for the action-level sensitivity study.
 for _w in (0.25, 1.0, 3.0, 10.0):
     REWARD_CONFIGS[f'sw{_w:g}'.replace('.', 'p')] = _sweep(_w, 0.0)
+
+
+# ── Methane-only variants of the four reported weights ──────────────────────
+# The conventional envelope ranks configurations on methane flow and violation
+# rate alone, while the reported reward also charges feed rate and flow
+# smoothness.  These keep the safety terms and drop those two, so a run
+# trained on them optimises the quantities the envelope scores.
+for _w in (0.5, 1.0, 2.0, 5.0):
+    _cfg = _sweep(_w, 0.0)
+    _cfg['energy_penalty_max'] = 0.0
+    _cfg['stability_penalty_max'] = 0.0
+    REWARD_CONFIGS[f'lw{_w:g}mo'.replace('.', 'p')] = _cfg

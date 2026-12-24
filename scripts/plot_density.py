@@ -4,8 +4,8 @@
 The conventional set is swept twice.  The static-multiplier families hold the
 feed strength at a value chosen for the episode; the dual-loop family sets
 both inputs at every control step, as a learned policy does.  Adding it takes
-the conventional cloud from 324 evaluations to 2484 and the envelope from 79
-points to 558, and it lifts the envelope most where the margin is expensive.
+the conventional set from 15,618 evaluations to 28,617 and the envelope from
+123 points to 75, and it lifts the envelope most where the margin is expensive.
 
 Scoring the same learned runs against the two envelopes therefore moves them
 without changing anything about the runs.  Two families cross zero: PPO and
@@ -184,10 +184,11 @@ def panel_shift(ax, R, dense_env, sparse_env):
     # and PPO's below; the other way round each label sits level with the
     # other family's marker and reads as belonging to it.
     OFFS = {'crossq': (9, 4), 'ddpg': (9, -3), 'tqc': (-9, -5),
-            'sac': (9, 5), 'td3': (-10, -6), 'recurrentppo': (9, -5),
-            'ars': (10, 2), 'trpo': (0, 11), 'ppo': (0, -11)}
-    DPOS = {'sac': (-104, -14, 'right'), 'tqc': (-118, -38, 'right'),
-            'td3': (-80, -50, 'center'), 'ddpg': (-134, -62, 'right')}
+            'sac': (9, 5), 'td3': (-10, -6), 'recurrentppo': (0, -10),
+            'ars': (6, 8), 'trpo': (0, 11), 'ppo': (-9, 0), 'a2c': (-9, 0)}
+    DPOS = {'sac': (-112, -28, 'right'), 'tqc': (-124, -48, 'right'),
+            'td3': (-100, -76, 'center'), 'ddpg': (-142, -78, 'right'),
+            'recurrentppo': (-62, -88, 'left'), 'ars': (-50, -72, 'left')}
     for d, sp, a_ in pts:
         c = C_ON if a_ in ON else (C_OFF if a_ in OFF else '#009E73')
         flip = (d < 0) != (sp < 0)
@@ -232,7 +233,7 @@ def panel_shift(ax, R, dense_env, sparse_env):
         Line2D([], [], ls='', marker='o', ms=4, color=C_OFF, label='Off-policy'),
         Line2D([], [], ls='', marker='o', ms=4, color='#009E73', label='Gradient-free'),
         Line2D([], [], ls='--', lw=1.0, color='#8a8a8a', label='Equal differences'),
-    ], loc='lower right', frameon=True, fancybox=False, edgecolor='#8a8a8a',
+    ], loc='upper left', frameon=True, fancybox=False, edgecolor='#8a8a8a',
        framealpha=1.0, fontsize=figstyle.TEXT,
        handletextpad=0.4, labelspacing=0.3, borderaxespad=0.4)
     leg = ax.get_legend()
@@ -240,7 +241,7 @@ def panel_shift(ax, R, dense_env, sparse_env):
     ax.set_xlim(lim[0], 22)
     ax.set_ylim(-110, 60)
     ax.set_xlabel(f'Difference from full envelope ({figstyle.M3D})')
-    ax.set_ylabel(f'Difference from static-multiplier\nenvelope ({figstyle.M3D})')
+    ax.set_ylabel(f'Difference from fixed-feed-strength\nenvelope ({figstyle.M3D})')
     ax.grid(color=C_GRID, lw=0.4, alpha=0.5)
     ax.set_axisbelow(True)
     return pts

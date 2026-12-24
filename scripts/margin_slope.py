@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What an unspent excursion allowance costs, measured on the constrained runs.
 
-Section 6.2 states the relationship between the realised violation rate and
+Section 6.1 states the relationship between the realised violation rate and
 methane flow as a slope, so that a family operating further inside its limit
 than specified can be read against what production that margin would have
 bought.  The conventional envelope estimates the same curve, but only for

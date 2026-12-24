@@ -212,7 +212,10 @@ def fig_scenarios(out):
         tr = T[key]['max']
         v = tr['vfa']
         d = np.arange(1, len(v) + 1)
-        ln, = ax.plot(d, v, linewidth=1.35, color=cols[key], label=label,
+        # Plant load is drawn wider than the dashed perturbation traces on
+        # top of it, so it stays visible along both edges where they coincide.
+        lw = 2.6 if key == 'plant_load' else (1.1 if dash[key][0] else 1.35)
+        ln, = ax.plot(d, v, linewidth=lw, color=cols[key], label=label,
                       zorder=4 if dash[key][0] else 3)
         if dash[key][0]:
             ln.set_dashes(dash[key])

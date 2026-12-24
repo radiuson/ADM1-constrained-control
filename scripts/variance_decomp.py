@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Variance decomposition of the envelope difference over family and weight.
 
-Section 6.4 refers both design choices to one response and reports the share of
+Supplementary Section S4 refers both design choices to one response and reports the share of
 the variance each accounts for.  Those shares depend on choices the text has
 to state: the order the factors enter a sequential decomposition, the sum-of-
 squares definition, and what becomes of the runs that fall outside the
@@ -33,7 +33,7 @@ from build_tables import DATA, WEIGHTS, CORRECTED
 ON = ('ppo', 'a2c', 'trpo', 'recurrentppo')
 OFF = ('sac', 'tqc', 'ddpg', 'td3', 'crossq')
 # ARS is in the decomposition: the reported shares are over all ten families
-# of Table 2, not the nine gradient-based ones.
+# of Table 3, not the nine gradient-based ones.
 FAMS = ON + OFF + ('ars',)
 
 

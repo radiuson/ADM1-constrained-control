@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Queue the 600k-step runs that test why memory does not help.
 
-Section 7 reports that memory widens the class gap, and the archive gives
+Supplementary Section S4 reports that memory widens the class gap, and the archive gives
 two signs that the memory variants are short of data rather than badly
 optimised: doubling the budget to 300k moves RecurrentPPO from -26 to -12
 while moving PPO the other way, from +27 to +13, and the recurrent runs are

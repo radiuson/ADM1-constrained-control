@@ -212,7 +212,11 @@ def rl_rows():
 
 # ---------------------------------------------------------------- downsample
 def downsample(B, rl, out, draws=200, size=324, seed=20261110):
-    """Reference-set size against composition, as in Section 6.3."""
+    """Small random reference sets drawn from the full and the dual-loop pools.
+
+    The size-matched comparison reported in the manuscript (subsets of the
+    full set as large as the static-multiplier set) is in composition_check.py.
+    """
     rng = random.Random(seed)
     runs = defaultdict(list)
     for r in rl:

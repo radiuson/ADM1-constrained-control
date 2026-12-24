@@ -79,6 +79,10 @@ def main(model_path, out_path):
                'viol_hard': float(100 * np.mean(V > VFA_HARD)),
                'vfa_max': float(V.max() * MG),
                'vfa_med': float(np.median(V) * MG),
+               # Violation rate at alternative soft limits, from the same
+               # trajectory, for the soft-limit sensitivity analysis.
+               **{f'viol_{L}': float(100 * np.mean(V * MG > L))
+                  for L in (200, 250, 300, 350, 450)},
                **{k: v for k, v in sev.items() if k not in ('viol', 'viol_hard', 'vfa_max')}},
               open(out_path, 'w'))
 

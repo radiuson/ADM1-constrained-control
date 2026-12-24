@@ -58,14 +58,14 @@ WEIGHTS = ('lw0p5', 'lw1', 'lw2', 'lw5')
 
 
 # The simulator limits the feed-strength multiplier to [0.7, 1.3] for every
-# controller, so the 16 single-loop PI records specified at 1.5 or 1.7 ran at
-# 1.3 and do not represent the multipliers in their names; they are left out
-# of the reference.
+# controller; the full-factorial static sweep stays inside that range, and the
+# filter guards against records whose names carry a multiplier the simulator
+# would have clipped.
 MULT_MAX = 1.3
 
 
 def _mult(b):
-    """Feed-strength multiplier of a configuration; constant feed runs at 1.3."""
+    """Feed-strength multiplier of a configuration; a name without one is taken at 1.3."""
     m = re.search(r'_m([0-9.]+)', b['name'])
     return float(m.group(1)) if m else 1.3
 

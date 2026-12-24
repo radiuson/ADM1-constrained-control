@@ -2,10 +2,10 @@
 """Which hard predicate ends each early-terminating constrained run?
 
 Three predicates end an episode: total VFA above the hard band, pH outside
-[5.8, 8.8], or free ammonia above 0.01 kmol/m3.  Section 5.3 scores a
+[5.8, 8.8], or free ammonia above 0.01 kmol/m3.  Appendix C scores a
 terminated run on the fixed horizon by counting every step after the breach
-as an excursion, which reads as the cost indicator of Eq. (3) only where VFA
-is what ended it.  The evaluation records store VFA but not pH or ammonia, so
+as an excursion, which reads as the cost indicator of Supplementary Eq. (S1)
+only where VFA is what ended it.  The evaluation records store VFA but not pH or ammonia, so
 the trigger is recovered by replaying the scenario from the saved policy.
 
 Needs the trained weights, which the release does not carry; run it against a

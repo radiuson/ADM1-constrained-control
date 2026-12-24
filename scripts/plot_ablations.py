@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Loaders for the Section 7 sweep, shared with Supplementary Table S2.
+"""Loaders for the learning-rate and network-size sweep of Supplementary Table S5.
 
 Every claim the text makes about the sweep is a count or a value, so the
 results are tabulated by ``build_ablation_table`` rather than drawn; this

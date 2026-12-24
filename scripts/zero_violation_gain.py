@@ -2,9 +2,9 @@
 """The zero-violation comparison: constrained families against the best tuning.
 
 The envelope stops at a bound where no excursion is permitted, and the
-comparison of Section 6.1 is between that bound and the constrained families
-that reach the same rate.  This reports the quantities Section 6.1 and
-Supplementary Section S3 state, so they rest on a script rather than on an
+comparison of Section 6.4 is between that bound and the constrained families
+that reach the same rate.  This reports the quantities Section 6.4 and
+Supplementary Section S6 state, so they rest on a script rather than on an
 ad-hoc calculation.
 
 The estimand is the difference between the pooled-run class median and the

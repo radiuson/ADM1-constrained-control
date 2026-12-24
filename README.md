@@ -2,18 +2,23 @@
 
 Code and per-run evaluation records for
 
-> *A Constraint-Aware Evaluation Method for Reinforcement Learning Control
-> of Anaerobic Digestion*
+> *Evaluating reinforcement learning for constrained feeding control in
+> anaerobic digestion*
 
 The benchmark compares reinforcement learning with conventional control on a
 plant-anchored 38-state ADM1 digester, on the axis operators trade along:
 methane flow against the share of time total VFA sits above a soft limit.
 
-- **Conventional reference.** 2484 tuned configurations of four controller
-  families (constant feed, rule-based, single-loop PI and dual-loop PI) are
-  reduced to a Pareto upper envelope. Every learned run is scored as its
-  methane flow minus the envelope interpolated at the run's own violation
-  rate.
+- **Conventional reference.** 28,617 configurations of four controller
+  families: 15,618 with fixed feed strength (15,289 single-loop PI, 210 constant
+  feed, 119 rule-based) and 12,999 dual-loop PI. Factorial grids over each
+  family's tuning values are refined around the envelope until every
+  single-parameter neighbour of an envelope configuration has been evaluated
+  (`scripts/neighbour_search/`), and reduced to a Pareto upper envelope. Every learned run is scored as its methane flow minus the
+  envelope interpolated at the run's own violation rate.
+- **Gain decomposition.** The methane gain of a learned run over a fixed
+  conventional baseline splits into the trade-off along the envelope, the
+  baseline's gap below the envelope and the run's own difference from it.
 - **Learned controllers.** Ten reward-penalty families (four penalty weights
   × ten seeds) and fourteen constrained (CMDP) families (four cost limits ×
   ten seeds).
@@ -37,8 +42,8 @@ python3 scripts/plot_figures.py           # fig_frontier, fig_tracking -> figure
 intact:
 
 ```
-envelope 2484 evaluations -> 43 points, 0.00-41.9%, best at zero violation 1553
-best constrained median PCPO -43 m3/d; closest to specification TRPOPID at 1.22 pp
+envelope 28617 evaluations -> 75 points, 0.00-46.4%, best at zero violation 1611
+best constrained median CUP -53 m3/d; closest to specification TRPOPID at 1.22 pp
 ```
 
 Run the scripts from the repository root. Figures are written to `figures/`.
@@ -48,6 +53,12 @@ Run the scripts from the repository root. Figures are written to `figures/`.
 | Result | Script |
 |---|---|
 | Main and constrained tables, envelope | `scripts/build_tables.py` |
+| Gain decomposition over fixed baselines | `scripts/gain_decomposition.py` |
+| Full and static-multiplier reference, random subsets | `scripts/composition_check.py` |
+| Conventional sweep (factorial grids) | `scripts/sweep_conventional_full.py` |
+| Neighbour search of the conventional reference | `scripts/neighbour_search/` |
+| Methane-only reward, hyperparameter search, seed confirmation | `scripts/score_revision_runs.py` |
+| Methane flow at 273.15 K and 1.01325 bar | `scripts/gas_basis_replay.py`, `scripts/gas_basis_analysis.py` |
 | Class comparison and its stratified intervals | `scripts/stratified_stats.py` |
 | Variance decomposition (Type I and Type III) | `scripts/variance_decomp.py` |
 | Zero-violation comparison | `scripts/zero_violation_gain.py` |
@@ -78,7 +89,8 @@ python3 scripts/experiment_a_pairs.py experiment_A figdata/
 
 ### Independent-disturbance evaluation
 
-`results_independent/` holds the scenarios, the selected conventional tunings
+`results_independent/` holds the scenarios, the validation and test records of
+all 28,617 conventional configurations, the selected conventional tunings
 and the per-scenario test records of the 195 frozen constrained policies;
 `PREREGISTRATION.md` gives the rules fixed before any result. The reported
 numbers rebuild from these records:
@@ -120,12 +132,14 @@ The default is `data/muscatine/` inside the repository.
 
 | Directory | Records | Contents |
 |---|---|---|
-| `paper_data/evbase/` | 346 | static conventional configurations (constant feed, rule-based, single-loop PI) |
-| `results_dualloop/` | 2160 | dual-loop PI grid |
+| `paper_data/evbase/` | 15,618 | fixed-strength conventional configurations (constant feed, rule-based, single-loop PI) |
+| `results_dualloop/` | 12,999 | dual-loop PI configurations |
 | `paper_data/evres/` | 713 | reward-penalty runs |
 | `paper_data/evres_hp/` | 108 | hyperparameter sweep |
 | `paper_data/evres_grad/` | 18 | matched gradient-update runs |
 | `paper_data/evcmdp/` | 563 | constrained runs |
+| `paper_data/evrev/` | 368 | methane-only reward (240) and hyperparameter search (128) runs |
+| `results_gas_basis/` | 205 controllers | daily gas records for the 189 envelope configurations and 16 PPO/TRPO runs |
 | `results_lowviol/` | 168 | penalty weights 10 and 20 |
 | `results_b600k/` | 24 | 600k-step training |
 | `experiment_A/` | 2 files | auxiliary reward ablation and its paired control |
@@ -149,10 +163,11 @@ python3 training/train_sac_std_cur.py \
 ```
 
 `--algo` accepts `sac, tqc, ppo, recurrentppo, trpo, ddpg, td3, a2c, crossq,
-ars`. Constrained families are trained with `training/train_omnisafe.py` and
+ars`. `training/revision_jobs.py` writes the exact commands of the methane-only,
+hyperparameter-search and seed-confirmation runs. Constrained families are trained with `training/train_omnisafe.py` and
 evaluated with `evaluation/eval_cmdp.py`; reward-penalty runs are evaluated
 with `evaluation/eval_sb3.py` and the conventional sweep with
-`evaluation/eval_baseline_ext.py` and `scripts/sweep_dualloop.py`.
+`scripts/sweep_conventional_full.py` and `scripts/sweep_dualloop.py`.
 `scripts/export_hyperparams.py` exports the effective hyperparameters of every
 family. Trained weights are not included.
 
